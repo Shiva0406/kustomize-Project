@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: icecream-frontend
+  template:
+    metadata:
+      labels:
+        app: icecream-frontend
+    spec:
+      containers:
+        - name: web
+          image: icecream-web:1.0
+          ports:
+            - name: http
+              containerPort: 80
+          # Mount overlay-generated runtime config into the web root.
+          volumeMounts:
+            - name: runtime-config
+              mountPath: /usr/share/nginx/html/runtime-config.js
+              subPath: runtime-config.js
+              readOnly: true
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+      volumes:
+        - name: runtime-config
+          configMap:
+            name: icecream-ui-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: icecream-frontend
+spec:
+  # Use port-forward for local learning; production can add Ingress/LoadBalancer.
+  type: ClusterIP
+  selector:
+    app: icecream-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

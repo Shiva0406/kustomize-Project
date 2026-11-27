@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-api
+spec:
+  # Overlay patches set the environment-specific replica count.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: icecream-api
+  template:
+    metadata:
+      labels:
+        app: icecream-api
+    spec:
+      containers:
+        - name: api
+          # Kustomize's images field replaces this image/tag.
+          image: icecream-api:1.0
+          ports:
+            - name: http
+              containerPort: 3000
+          # Load PORT and LOG_LEVEL from the ConfigMap.
+          envFrom:
+            - configMapRef:
+                name: icecream-api-config
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+          # Kubernetes restarts the container if the health endpoint fails.
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: icecream-api
+spec:
+  # Internal ClusterIP is reachable by other Pods in this namespace.
+  type: ClusterIP
+  selector:
+    app: icecream-api
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000

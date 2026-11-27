@@ -1,0 +1,7 @@
+# Staging runs two API replicas to test basic scaling behavior.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-api
+spec:
+  replicas: 2

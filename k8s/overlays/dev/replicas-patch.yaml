@@ -1,0 +1,7 @@
+# Strategic-merge patch: target the Deployment by kind/name and override replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-api
+spec:
+  replicas: 1

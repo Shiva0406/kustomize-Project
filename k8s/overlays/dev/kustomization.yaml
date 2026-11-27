@@ -1,0 +1,26 @@
+# DEV overlay: imports the shared base and applies development-only settings.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+
+# Namespace isolates development resources from staging and production.
+namespace: icecream-dev
+
+
+# Labels help filter resources, for example: kubectl get all -l environment=dev.
+commonLabels:
+  environment: dev
+
+# A patch changes only the replicas field; all other base fields remain.
+patches:
+  - path: replicas-patch.yaml
+
+# Create a runtime JavaScript config file for the frontend's small visual variation.
+configMapGenerator:
+  - name: icecream-ui-config
+    files:
+      - runtime-config.js
+generatorOptions:
+  # Stable name is needed because the Deployment mounts this ConfigMap by name.
+  disableNameSuffixHash: true

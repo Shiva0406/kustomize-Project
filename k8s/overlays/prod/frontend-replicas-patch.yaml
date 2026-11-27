@@ -1,0 +1,7 @@
+# Production frontend is also scaled to three replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-frontend
+spec:
+  replicas: 3

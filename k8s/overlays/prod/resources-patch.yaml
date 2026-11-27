@@ -1,0 +1,17 @@
+# Production API resource requests/limits are larger to support more traffic.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"

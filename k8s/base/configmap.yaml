@@ -1,0 +1,8 @@
+# Shared API settings. Environment overlays can replace selected values.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: icecream-api-config
+data:
+  PORT: "3000"
+  LOG_LEVEL: "info"

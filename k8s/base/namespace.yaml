@@ -1,0 +1,5 @@
+# The base namespace is a default; overlays replace it with their own namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: icecream

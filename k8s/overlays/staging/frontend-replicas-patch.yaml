@@ -1,0 +1,7 @@
+# Keep two frontend replicas in staging as well.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-frontend
+spec:
+  replicas: 2

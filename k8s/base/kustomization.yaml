@@ -1,0 +1,17 @@
+# A kustomization.yaml tells Kustomize which resources form this base.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - backend.yaml
+  - frontend.yaml
+
+# Replace placeholder image names with your registry images.
+images:
+  - name: icecream-api
+    newName: YOUR_DOCKERHUB_NAME/icecream-api
+    newTag: "1.0"
+  - name: icecream-web
+    newName: YOUR_DOCKERHUB_NAME/icecream-web
+    newTag: "1.0"

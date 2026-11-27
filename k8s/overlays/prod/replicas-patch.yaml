@@ -1,0 +1,7 @@
+# Production runs three API replicas for availability in this learning setup.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecream-api
+spec:
+  replicas: 3
