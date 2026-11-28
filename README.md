@@ -145,7 +145,7 @@ kubectl get events -n icecream-dev --sort-by=.metadata.creationTimestamp
 
 ## 9. Practice exercises
 
-1. Change the dev banner in `k8s/overlays/dev/kustomization.yaml`; render again.
+1. Change the dev banner in `k8s/overlays/dev/kustomization.yaml`;  render again.
 2. Increase staging frontend replicas to 3.
 3. Change the prod API image tag using the `images` section.
 4. Add a new ice-cream product in `backend/server.js`.
