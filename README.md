@@ -7,7 +7,7 @@ A beginner-friendly, copy-and-paste Kubernetes project. It contains:
 - Kustomize `base` plus `dev`, `staging`, and `prod` overlays
 - Commented YAML/code and practical Kustomize exercises
 
-> Demo orders are held in backend memory. They reset when the API Pod restarts; this is intentional to keep the lab easy. Do not use this demo as a production ordering system.
+> Demo orders are held in backend memory.They reset when the API Pod restarts; this is intentional to keep the lab easy. Do not use this demo as a production ordering system.
 
 ## 1. Requirements
 
