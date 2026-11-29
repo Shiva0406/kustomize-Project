@@ -90,7 +90,7 @@ kubectl apply -k k8s/overlays/staging
 kubectl apply -k k8s/overlays/prod
 ```
 
-Each overlay uses a different namespace, so environments can coexist. For a local kind cluster, expose the frontend with port-forward:
+Each overlay uses a different namespace,so environments can coexist. For a local kind cluster, expose the frontend with port-forward:
 
 ```bash
 kubectl port-forward -n icecream-dev service/icecream-frontend 8080:80
