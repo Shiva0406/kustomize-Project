@@ -1,6 +1,6 @@
 # 🍦 Scoop & Smile — Ice Cream Shop + Kustomize Lab
 
-A beginner-friendly, copy-and-paste Kubernetes project. It contains:
+A beginner-friendly, copy-and-paste Kubernetes project. It contains: 
 - React + Vite frontend with a responsive ice-cream menu and cart 
 - Node.js API backend with product data and a demo order endpoint 
 - Dockerfiles and Kubernetes manifests
