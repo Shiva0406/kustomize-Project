@@ -5,7 +5,7 @@ A beginner-friendly, copy-and-paste Kubernetes project. It contains:
 - Node.js API backend with product data and a demo order endpoint 
 - Dockerfiles and Kubernetes manifests
 - Kustomize `base` plus `dev`, `staging`, and `prod` overlays
-- Commented YAML/code and practical Kustomize exercises
+- Commented YAML/code and practical Kustomize exercises 
 
 > Demo orders are held in backend memory.They reset when the API Pod restarts; this is intentional to keep the lab easy. Do not use this demo as a production ordering system.
 
