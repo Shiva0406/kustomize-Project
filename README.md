@@ -11,7 +11,7 @@ A beginner-friendly, copy-and-paste Kubernetes project. It contains:
 
 ## 1. Requirements
 
-- Docker
+- Docker 
 - Kubernetes cluster (`kind`, Minikube, or another cluster)
 - `kubectl`
 - `kubectl kustomize` (included with modern kubectl)
